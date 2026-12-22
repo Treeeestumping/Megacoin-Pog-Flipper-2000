@@ -13,3 +13,4 @@ func _process(delta: float) -> void:
 	
 	$Time_Running.text = "Time ran: " + str(round(time))
 	$John.text = "john_pork_is_calling: " + str(john_pork_is_calling)
+	

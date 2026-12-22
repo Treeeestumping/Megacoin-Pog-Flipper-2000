@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bax11bssuynwj"]
 
+[ext_resource type="Theme" uid="uid://wj1df57rfj0l" path="res://Art/Technical/Styles/main_theme.tres" id="1_rrvs5"]
+
 [node name="pause_menu" type="Control" unique_id=1396088887]
 layout_mode = 3
 anchors_preset = 15
@@ -8,7 +10,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="Panel" parent="." unique_id=1121866091]
+[node name="Main_Panel" type="Panel" parent="." unique_id=1121866091]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -21,11 +23,31 @@ offset_right = 192.0
 offset_bottom = 228.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_rrvs5")
 
-[node name="Button" type="Button" parent="Panel" unique_id=1580134999]
+[node name="VBoxContainer" type="VBoxContainer" parent="Main_Panel" unique_id=120441158]
 layout_mode = 0
-offset_left = 88.0
-offset_top = 64.0
-offset_right = 296.0
-offset_bottom = 112.0
-text = "Test"
+offset_right = 242.0
+offset_bottom = 170.0
+
+[node name="Title" type="Label" parent="Main_Panel/VBoxContainer" unique_id=1097259486]
+layout_mode = 2
+theme = ExtResource("1_rrvs5")
+text = "Game Paused"
+
+[node name="Resume" type="Button" parent="Main_Panel/VBoxContainer" unique_id=1580134999]
+layout_mode = 2
+theme = ExtResource("1_rrvs5")
+text = "Resume
+"
+
+[node name="Settings" type="Button" parent="Main_Panel/VBoxContainer" unique_id=882374995]
+layout_mode = 2
+theme = ExtResource("1_rrvs5")
+text = "Settings
+"
+
+[node name="Back" type="Button" parent="Main_Panel/VBoxContainer" unique_id=197453489]
+layout_mode = 2
+theme = ExtResource("1_rrvs5")
+text = "Return to Title"
