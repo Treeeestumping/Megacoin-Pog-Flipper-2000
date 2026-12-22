@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cgo37qxgyijn4"]
+
+[ext_resource type="Script" uid="uid://bq2r10ph7w3em" path="res://Scripts/UI/dev_ui.gd" id="1_gwag4"]
+
+[node name="dev_ui" type="Control" unique_id=1498708412]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gwag4")
+
+[node name="FPS" type="RichTextLabel" parent="." unique_id=2097410175]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 24.0
+text = "Fps"
+
+[node name="Time_Running" type="RichTextLabel" parent="." unique_id=1401943243]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 224.0
+offset_bottom = 48.0
+text = "Time ran:"
+
+[node name="John" type="RichTextLabel" parent="." unique_id=1598961639]
+layout_mode = 0
+offset_top = 48.0
+offset_right = 264.0
+offset_bottom = 72.0
+text = "john_pork_is_calling: "

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dreiqc8km3car"]
+
+[ext_resource type="PackedScene" uid="uid://cgo37qxgyijn4" path="res://Scenes/UI/dev_ui.tscn" id="1_n42g7"]
+
+[node name="testing_room" type="Node3D" unique_id=538365371]
+
+[node name="dev_ui" parent="." unique_id=1498708412 instance=ExtResource("1_n42g7")]
