@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dreiqc8km3car"]
 
 [ext_resource type="PackedScene" uid="uid://cgo37qxgyijn4" path="res://Scenes/UI/dev_ui.tscn" id="1_n42g7"]
+[ext_resource type="Script" uid="uid://c53xj0sgagpsq" path="res://Scripts/Elements/camera_shake.gd" id="1_xiwxn"]
 [ext_resource type="PackedScene" uid="uid://cedxdx3e8j0fi" path="res://Scenes/Elements/pog.tscn" id="2_3w4v3"]
+[ext_resource type="AudioStream" uid="uid://csg037qpyloxf" path="res://Music/Placeholder/idk.mp3" id="4_w8q43"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_3w4v3"]
 
@@ -39,10 +41,11 @@ environment = SubResource("Environment_w8q43")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 20.949913, 0)
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1338478841]
+[node name="Player_Camera" type="Camera3D" parent="." unique_id=1338478841]
 transform = Transform3D(1, 0, 0, 0, 0.6725145, 0.740084, 0, -0.740084, 0.6725145, 0, 19.496862, 10.322268)
+script = ExtResource("1_xiwxn")
 
-[node name="dev_ui" parent="Camera3D" unique_id=1498708412 instance=ExtResource("1_n42g7")]
+[node name="dev_ui" parent="Player_Camera" unique_id=1498708412 instance=ExtResource("1_n42g7")]
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1681920564]
 transform = Transform3D(1, 0, 0, 0, 0.010762799, 0.9999421, 0, -0.9999421, 0.010762799, 0, 14.647925, 0)
@@ -50,22 +53,30 @@ spot_range = 13.608
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1218886726]
 
-[node name="Node" type="Node" parent="." unique_id=1064331052]
+[node name="Pogs" type="Node" parent="." unique_id=1064331052]
 
-[node name="Pog3" parent="Node" unique_id=1374247875 instance=ExtResource("2_3w4v3")]
+[node name="Pog3" parent="Pogs" unique_id=1374247875 instance=ExtResource("2_3w4v3")]
 transform = Transform3D(0.8818617, 0.47150815, 0, -0.47150815, 0.8818617, 0, 0, 0, 1, 0, 35.56984, 0)
 
-[node name="Pog2" parent="Node" unique_id=1909643055 instance=ExtResource("2_3w4v3")]
+[node name="Pog2" parent="Pogs" unique_id=1909643055 instance=ExtResource("2_3w4v3")]
 transform = Transform3D(1, 0, 0, 0, 0.9829463, -0.18389292, 0, 0.18389292, 0.9829463, 0, 23.713226, 0)
 
-[node name="Pog" parent="Node" unique_id=779735388 instance=ExtResource("2_3w4v3")]
+[node name="Pog" parent="Pogs" unique_id=779735388 instance=ExtResource("2_3w4v3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.856613, 0)
 
-[node name="Pog4" parent="Node" unique_id=1514754627 instance=ExtResource("2_3w4v3")]
-transform = Transform3D(0.85629255, 0.41639796, -0.305575, -0.44051054, 0.897678, -0.011174244, 0.26965505, 0.14417742, 0.95210254, -0.43328193, 42.467506, 0)
+[node name="Pog4" parent="Pogs" unique_id=1514754627 instance=ExtResource("2_3w4v3")]
+transform = Transform3D(0.85629255, 0.41639796, -0.30557498, -0.44051054, 0.897678, -0.011174247, 0.2696551, 0.14417744, 0.95210254, -0.43328193, 42.467506, 0)
 
-[node name="Pog5" parent="Node" unique_id=1102566013 instance=ExtResource("2_3w4v3")]
-transform = Transform3D(0.9514665, -0.09211335, -0.29364368, 0.034793135, 0.9802348, -0.19475375, 0.3057792, 0.17508489, 0.93586546, -6.970116e-08, 30.618814, 0)
+[node name="Pog5" parent="Pogs" unique_id=1102566013 instance=ExtResource("2_3w4v3")]
+transform = Transform3D(0.9514665, -0.09211335, -0.2936437, 0.034793127, 0.9802348, -0.19475377, 0.30577925, 0.17508489, 0.9358656, -6.970116e-08, 30.618814, 0)
 
-[node name="Pog6" parent="Node" unique_id=1776312676 instance=ExtResource("2_3w4v3")]
-transform = Transform3D(0.9514666, -0.036543485, -0.305575, 0.03479314, 0.9993321, -0.011174237, 0.30577925, 0, 0.95210254, 0.43328184, 18.77012, 0)
+[node name="Pog6" parent="Pogs" unique_id=1776312676 instance=ExtResource("2_3w4v3")]
+transform = Transform3D(0.9514666, -0.036543485, -0.305575, 0.034793135, 0.9993321, -0.0111742355, 0.30577925, 0, 0.95210254, 0.43328184, 18.77012, 0)
+
+[node name="Music" type="Node" parent="." unique_id=1268302058]
+
+[node name="Main_Music" type="AudioStreamPlayer" parent="Music" unique_id=1135593286]
+stream = ExtResource("4_w8q43")
+volume_db = -17.333
+autoplay = true
+bus = &"Music"
